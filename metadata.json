@@ -1,0 +1,6 @@
+{
+  "name": "Selo Brasil Importação",
+  "description": "Landing Page Premium para a Selo Brasil Importação em Rolândia - PR. Atacado e varejo de produtos importados com confiança e credibilidade.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
