@@ -1,6 +1,7 @@
 import React from "react";
 import { motion } from "motion/react";
 import { Sparkles, MapPin, CheckCircle2 } from "lucide-react";
+import showroomImg from "../assets/images/selo_store_showroom_1783030416572.jpg";
 
 export default function About() {
   return (
@@ -86,7 +87,7 @@ export default function About() {
 
             <div className="relative overflow-hidden rounded-2xl border border-white/10 group aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/3]">
               <img
-                src="/src/assets/images/selo_store_showroom_1783030416572.jpg"
+                src={showroomImg}
                 alt="Selo Brasil Showroom Interno"
                 className="w-full h-full object-cover transform scale-100 group-hover:scale-105 transition-transform duration-700 ease-out select-none"
                 referrerPolicy="no-referrer"

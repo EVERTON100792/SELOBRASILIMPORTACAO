@@ -2,6 +2,7 @@ import React from "react";
 import { motion } from "motion/react";
 import { Star, ArrowRight, MessageCircle } from "lucide-react";
 import SeloLogo from "./SeloLogo";
+import heroBgImg from "../assets/images/selo_hero_bg_1783030428881.jpg";
 
 export default function Hero() {
   const handleScrollToCategories = (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -26,7 +27,7 @@ export default function Hero() {
       {/* Background image with darkened parallax overlay */}
       <div className="absolute inset-0 z-0">
         <img
-          src="/src/assets/images/selo_hero_bg_1783030428881.jpg"
+          src={heroBgImg}
           alt="Selo Brasil Importação Cargo Sunset"
           className="w-full h-full object-cover scale-105 select-none opacity-45 filter brightness-[0.4] contrast-[1.1]"
           referrerPolicy="no-referrer"

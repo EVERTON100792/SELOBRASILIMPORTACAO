@@ -1,4 +1,5 @@
 import { Diferencial, Categoria, TimelineEvent, Stat, Testimonial, GalleryItem, FAQItem } from "./types";
+import showroomImg from "./assets/images/selo_store_showroom_1783030416572.jpg";
 
 export const DIFFERENTIALS: Diferencial[] = [
   {
@@ -86,7 +87,7 @@ export const CATEGORIES: Categoria[] = [
     id: "brinquedos",
     title: "Brinquedos",
     description: "Diversão segura com jogos, brinquedos educativos e entretenimento infantil.",
-    imageUrl: "https://images.unsplash.com/photo-1515488042361-404e9250afef?auto=format&fit=crop&w=600&q=80",
+    imageUrl: "https://images.unsplash.com/photo-1537655780520-1e392edd816a?auto=format&fit=crop&w=600&q=80",
     iconName: "Gamepad2"
   },
   {
@@ -194,7 +195,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: "gal-5",
     title: "Nosso Showroom Físico",
     category: "Showroom",
-    imageUrl: "/src/assets/images/selo_store_showroom_1783030416572.jpg"
+    imageUrl: showroomImg
   },
   {
     id: "gal-6",

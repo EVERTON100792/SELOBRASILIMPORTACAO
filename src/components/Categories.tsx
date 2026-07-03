@@ -83,12 +83,12 @@ export default function Categories() {
               badgeClasses = "text-gray-500 bg-black/40 border border-white/5";
               btnClasses = "text-[#F36B21] hover:text-white";
             } else if (variantType === 1) {
-              cardClasses = "bg-[#F36B21] border border-transparent shadow-lg shadow-[#F36B21]/10 hover:shadow-[#F36B21]/20";
-              textTitleClasses = "text-black";
-              textDescClasses = "text-black/70";
-              iconBoxClasses = "bg-black/90 text-[#F36B21] border border-transparent group-hover:bg-black group-hover:text-white";
-              badgeClasses = "text-black/80 bg-black/10 border border-black/10";
-              btnClasses = "text-black hover:text-black/85";
+              cardClasses = "bg-white/5 border border-[#F36B21]/30 backdrop-blur-md hover:bg-white/10 hover:border-[#F36B21]";
+              textTitleClasses = "text-white group-hover:text-[#F36B21]";
+              textDescClasses = "text-gray-400";
+              iconBoxClasses = "bg-black/60 text-[#F36B21] border border-white/10 group-hover:bg-[#F36B21] group-hover:text-black";
+              badgeClasses = "text-gray-500 bg-[#F36B21]/10 border border-[#F36B21]/20";
+              btnClasses = "text-[#F36B21] hover:text-white";
             } else if (variantType === 2) {
               cardClasses = "bg-gradient-to-br from-[#1c1c1c] to-[#0f0f0f] border border-white/5 hover:border-white/10";
               textTitleClasses = "text-white group-hover:text-[#F36B21]";
@@ -112,18 +112,16 @@ export default function Categories() {
                 whileHover={{ y: -8 }}
                 className={`group relative overflow-hidden rounded-2xl p-6 transition-all duration-300 flex flex-col justify-between h-[360px] ${cardClasses}`}
               >
-                {/* Category Background Image with gradient overlay (Except for the full orange variant to maintain typography readability) */}
-                {variantType !== 1 && (
-                  <div className="absolute inset-0 z-0">
-                    <img
-                      src={cat.imageUrl}
-                      alt={cat.title}
-                      className="w-full h-full object-cover opacity-20 group-hover:opacity-35 group-hover:scale-110 transition-all duration-700 ease-out select-none"
-                      referrerPolicy="no-referrer"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#151515] via-[#151515]/90 to-transparent" />
-                  </div>
-                )}
+                {/* Category Background Image with gradient overlay */}
+                <div className="absolute inset-0 z-0">
+                  <img
+                    src={cat.imageUrl}
+                    alt={cat.title}
+                    className="w-full h-full object-cover opacity-20 group-hover:opacity-35 group-hover:scale-110 transition-all duration-700 ease-out select-none"
+                    referrerPolicy="no-referrer"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#151515] via-[#151515]/90 to-transparent" />
+                </div>
 
                 {/* Top Details (Icon and Indicator) */}
                 <div className="relative z-10 flex justify-between items-start">
@@ -147,7 +145,7 @@ export default function Categories() {
                   </p>
 
                   {/* WhatsApp Link button */}
-                  <div className={`mt-4 pt-4 border-t ${variantType === 1 ? "border-black/15" : "border-white/5"} flex items-center justify-between`}>
+                  <div className={`mt-4 pt-4 border-t ${variantType === 1 ? "border-[#F36B21]/20" : "border-white/5"} flex items-center justify-between`}>
                     <a
                       href={getWhatsAppLink(cat.title)}
                       target="_blank"
@@ -167,9 +165,7 @@ export default function Categories() {
                 )}
 
                 {/* Orange bottom glow border on hover */}
-                {variantType !== 1 && (
-                  <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#F36B21]/0 to-transparent group-hover:via-[#F36B21] transition-all duration-500" />
-                )}
+                <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#F36B21]/0 to-transparent group-hover:via-[#F36B21] transition-all duration-500" />
               </motion.div>
             );
           })}
