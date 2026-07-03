@@ -33,17 +33,22 @@ export default function Navbar() {
   const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     setIsOpen(false);
-    const target = document.querySelector(href);
-    if (target) {
-      const offset = 80; // height of fixed navbar
-      const elementPosition = target.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.scrollY - offset;
-      
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth"
-      });
-    }
+    
+    // Pequeno atraso para permitir que a animação de fechamento do menu se inicie,
+    // evitando que navegadores mobile cancelem o scroll suave devido à atualização de layout.
+    setTimeout(() => {
+      const target = document.querySelector(href);
+      if (target) {
+        const offset = 80; // height of fixed navbar
+        const elementPosition = target.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.scrollY - offset;
+        
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: "smooth"
+        });
+      }
+    }, 100);
   };
 
   return (
