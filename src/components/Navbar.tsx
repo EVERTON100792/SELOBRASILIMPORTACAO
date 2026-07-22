@@ -53,12 +53,15 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
         isScrolled
-          ? "bg-[#151515]/90 backdrop-blur-md py-3 shadow-lg border-b border-white/5"
+          ? "bg-[#151515]/80 backdrop-blur-xl py-3 shadow-lg border-b border-white/5"
           : "bg-transparent py-5"
       }`}
     >
+      {isScrolled && (
+        <div className="absolute inset-0 bg-gradient-to-r from-[#F36B21]/5 via-transparent to-[#F36B21]/5 pointer-events-none" />
+      )}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           {/* Logo brand */}

@@ -1,7 +1,8 @@
 import React from "react";
 import { motion } from "motion/react";
-import { Star, ArrowRight, MessageCircle } from "lucide-react";
+import { Star, ArrowRight, MessageCircle, Ship, Package, Globe } from "lucide-react";
 import SeloLogo from "./SeloLogo";
+import AuroraBackground from "./AuroraBackground";
 import heroBgImg from "../assets/images/selo_hero_bg_1783030428881.jpg";
 
 export default function Hero() {
@@ -24,17 +25,29 @@ export default function Hero() {
       id="inicio"
       className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#151515] pt-24"
     >
-      {/* Background image with darkened parallax overlay */}
-      <div className="absolute inset-0 z-0">
+      {/* Aurora animated background layer */}
+      <AuroraBackground className="absolute inset-0 z-0" color="orange">
+        <div className="w-full h-full" />
+      </AuroraBackground>
+
+      {/* Background image with darkened overlay */}
+      <div className="absolute inset-0 z-[1]">
         <img
           src={heroBgImg}
           alt="Selo Brasil Importação Cargo Sunset"
-          className="w-full h-full object-cover scale-105 select-none opacity-45 filter brightness-[0.4] contrast-[1.1]"
+          className="w-full h-full object-cover scale-105 select-none opacity-30 filter brightness-[0.3] contrast-[1.1]"
           referrerPolicy="no-referrer"
         />
-        {/* Modern dark radial gradient for depth */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#151515]/20 via-[#151515]/70 to-[#151515]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(243,107,33,0.08)_0%,transparent_70%)]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#151515]/30 via-[#151515]/80 to-[#151515]" />
+      </div>
+
+      {/* Floating decorative elements */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none z-[2]">
+        <span className="absolute top-32 left-[8%] text-2xl animate-float opacity-20" style={{ animationDuration: "4s" }}>🚢</span>
+        <span className="absolute top-56 right-[12%] text-xl animate-float opacity-20" style={{ animationDuration: "5s", animationDelay: "1s" }}>📦</span>
+        <span className="absolute bottom-48 left-[15%] text-2xl animate-float opacity-20" style={{ animationDuration: "3.5s", animationDelay: "0.5s" }}>🌍</span>
+        <span className="absolute top-1/3 left-[5%] text-xl animate-float opacity-15" style={{ animationDuration: "6s", animationDelay: "2s" }}>✈️</span>
+        <span className="absolute bottom-1/4 right-[8%] text-xl animate-float opacity-15" style={{ animationDuration: "4.5s", animationDelay: "1.5s" }}>⚓</span>
       </div>
 
       {/* Main Content Container */}
@@ -73,7 +86,7 @@ export default function Hero() {
           className="font-display font-black text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white tracking-tight leading-tight sm:leading-none max-w-4xl"
         >
           ATACADO E VAREJO DE <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-200 to-[#888888] drop-shadow-[0_2px_10px_rgba(255,255,255,0.05)]">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F36B21] via-[#FF8C32] to-[#F36B21] bg-[length:200%_auto] animate-gradient drop-shadow-[0_0_20px_rgba(243,107,33,0.3)]">
             PRODUTOS IMPORTADOS
           </span>
         </motion.h1>
